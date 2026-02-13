@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Valentine 💖</title>
+
+<style>
+body{
+  background:pink;
+  font-family:Arial,sans-serif;
+  text-align:center;
+  overflow:hidden;
+  padding-top:80px;
+}
+h1,h2{color:#b30059}
+p{font-size:22px;color:#800040}
+
+button{
+  padding:14px 28px;
+  font-size:18px;
+  border-radius:30px;
+  border:none;
+  cursor:pointer;
+  margin:15px;
+}
+
+#surprise,#yes{background:#ff4d88;color:#fff}
+#no{background:#ddd;position:absolute}
+
+.hidden{display:none}
+
+#yes{transition:transform 0.3s}
+
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:26px;
+  animation:float 4s linear infinite;
+}
+@keyframes float{
+  to{bottom:100%;opacity:0}
+}
+
+.dance{
+  font-size:60px;
+  animation:dance 0.6s infinite alternate;
+}
+@keyframes dance{
+  from{transform:rotate(-10deg)}
+  to{transform:rotate(10deg)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PAGE 1 -->
+<div id="page1">
+  <h1>Hey You 😌💖</h1>
+  <p>
+    Are you Shahrah-e-Faisal?<br>
+    ’Cause I’m stuck on you 😏💘
+  </p>
+  <button id="surprise" onclick="goNext()">Click for a surprise 🎁</button>
+</div>
+
+<!-- PAGE 2 -->
+<div id="page2" class="hidden">
+  <h2>Important Question 😳💘</h2>
+  <p>
+    Will you be my Valentine<br>
+    for the rest of my life? ❤️
+  </p>
+  <button id="yes" onclick="yesClick()">YES 💖</button>
+  <button id="no" onmouseover="moveNo()">NO 🙈</button>
+</div>
+
+<!-- FINAL -->
+<div id="final" class="hidden">
+  <h2>I KNEW YOU’D SAY YES 😌💖</h2>
+  <p style="font-style:italic">
+    “He knelt to the ground and said,<br>
+    marry me, Juliet” 💍❤️
+  </p>
+  <div class="dance">🧸💃🕺🧸</div>
+</div>
+
+<!-- AUDIO (CRITICAL FIX) -->
+<audio id="music" preload="auto" playsinline controls style="display:none">
+  <source src="lovestory.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+let scale = 1;
+
+const page1 = document.getElementById("page1");
+const page2 = document.getElementById("page2");
+const final = document.getElementById("final");
+const no = document.getElementById("no");
+const yes = document.getElementById("yes");
+const music = document.getElementById("music");
+
+function goNext(){
+  page1.classList.add("hidden");
+  page2.classList.remove("hidden");
+}
+
+function moveNo(){
+  no.style.left = Math.random()*80 + "%";
+  no.style.top = Math.random()*80 + "%";
+  scale += 0.1;
+  yes.style.transform = "scale(" + scale + ")";
+}
+
+function yesClick(){
+  page2.classList.add("hidden");
+  final.classList.remove("hidden");
+
+  music.volume = 1;
+  music.currentTime = 0;
+
+  music.play().catch(() => {
+    alert("Tap anywhere once to start the music 🎶");
+  });
+
+  setInterval(()=>{
+    let h = document.createElement("div");
+    h.className = "heart";
+    h.innerHTML = "❤️";
+    h.style.left = Math.random()*100 + "%";
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),4000);
+  },300);
+}
+</script>
+
+</body>
+</html>
